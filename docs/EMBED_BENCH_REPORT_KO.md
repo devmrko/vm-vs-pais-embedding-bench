@@ -26,6 +26,8 @@
 - **A10 / Tensor Core / FP16 / HBM** = §4.7, §6.5 의 GPU 시나리오에서 등장. NVIDIA A10 = Ampere 8.6 세대 GPU(24GB), Tensor Core = 행렬 곱 전용 회로, FP16 = 16비트 부동소수점(메모리 절반·계산 빠름), GDDR6 = A10 의 비디오 메모리(600 GB/s 대역폭).
 - **dynamic batching** = 추론 서버가 동시에 들어온 요청을 자동으로 묶어 한 번의 GPU forward 에 보내는 기법. 클라이언트가 batch=1 로 보내도 서버 안에서 batch=32 처럼 처리됨.
 - **CDI** = Container Device Interface. NVIDIA GPU 를 podman/docker 컨테이너에 노출하는 표준. `nvidia-ctk cdi generate` 한 줄로 spec 생성.
+- **RAG** = Retrieval-Augmented Generation (검색 증강 생성). 사용자 질문 → 임베딩 → 벡터 DB 검색 → LLM 에 컨텍스트로 넣기 → 답변. 임베딩이 (1)·(2) 단계의 핵심 부품. 자세한 정의 부록 A-10.
+- **on-prem / air-gap** = on-prem = 클라우드 아닌 자체 데이터센터. air-gap = 인터넷과 *물리적으로* 끊긴 망 (정부·금융·국방 등). air-gap 에서는 외부 모델 download 불가 → §11 PAIS 의 주요 차별점. 부록 A-10.
 
 ---
 
@@ -1146,7 +1148,9 @@ GPU sweep raw output: 본인 환경에서 `recreate.sh gpu` 돌린 후 생성
 
 ### 11.1 PAIS 가 무엇이고 왜 다음 비교군인가
 
-[Oracle Private AI Services Container](https://www.oracle.com/database/private_ai_services_container/) (이하 **PAIS**) 는 Oracle 이 패키징한 **on-prem / air-gap 가능한 임베딩 추론 컨테이너**. 본 리포트의 TEI 와 다음과 같은 점에서 동급 비교 대상.
+[Oracle Private AI Services Container](https://www.oracle.com/database/private_ai_services_container/) (이하 **PAIS**) 는 Oracle 이 패키징한 **on-prem (자체 데이터센터/사내 서버) · air-gap (인터넷 차단망) 가능한 임베딩 추론 컨테이너**. 본 리포트의 TEI 와 다음과 같은 점에서 동급 비교 대상.
+
+> 💡 **air-gap 이란?** 보안·규제 때문에 *물리적으로 인터넷에 연결되지 않은* 네트워크 환경. 예: 정부·금융 사내망, 군 시설, 일부 의료 시스템. 모델을 외부에서 download 할 수 없어서 **컨테이너 이미지 안에 모델이 같이 들어있어야** 운영 가능. TEI 는 처음 실행될 때 Hugging Face 에서 모델을 다운로드해야 하므로 air-gap 환경에서는 그대로 못 씀 (별도로 모델 파일을 옮겨와야 함). PAIS 는 이미지 안에 6개 모델이 사전 번들 되어있어서 인터넷 없이 바로 동작. 자세한 정의는 부록 A-10 참고.
 
 | 항목 | TEI (본 리포트) | Oracle PAIS Container |
 |---|---|---|
@@ -1598,6 +1602,34 @@ GPU 임베딩 필요?                                  → TEI (PAIS GPU 임베�
 - **throughput**: 단위 시간당 처리량. rps와 비슷한 의미.
 - **wall-clock**: 실제 흐른 시간 (CPU 시간이 아닌). 100행을 wall-clock 10초에 처리 = 10 rps.
 - **percentile (p50/p90/p95/p99)**: 분포 통계. 100개 측정값 중 작은 순으로 50번째 = p50(중앙값), 90번째 = p90, ..., 99번째 = p99(상위 1% 진입선). p99는 사용자 경험의 worst case 측정에 자주 씀.
+
+### A-10. 운영 / 배포 / 보안 환경 용어
+
+§11 의 PAIS 비교에서 자주 나오는 운영·정책 쪽 용어. 인프라 기술 자체보다 **"누가 어디에서 어떤 규정 안에서 돌리는가"** 의 문제.
+
+- **on-prem (on-premise, 온프레미스)**: 클라우드(AWS/OCI/Azure)가 아닌 **자체 데이터센터·사내 서버실**에 직접 하드웨어를 두고 운영하는 방식. 반대말은 cloud-hosted. 회사 정책상 데이터를 외부 클라우드에 못 올리거나, 기존 자산을 그대로 활용해야 할 때 선택. 본 리포트의 OCI VM 셋업은 cloud-hosted 지만, PAIS 자체는 **on-prem 으로도 동일하게 돌아감**.
+
+- **air-gap (에어갭, 망분리)**: 보안·규제 때문에 *물리적으로 인터넷에 연결되지 않은* 네트워크 환경. "공기로 분리되어 있다"는 비유적 표현. 외부망과 케이블·무선 어떤 연결도 없음. 흔한 사례:
+  - 정부·국방 사내망 (기밀 자료 다룸)
+  - 금융권 일부 시스템 (망분리법, 금융보안원 규정)
+  - 의료기관 PACS·EMR (환자정보보호)
+  - 산업제어시스템 (SCADA, OT)
+
+  air-gap 환경의 핵심 제약 = **외부 인터넷 호출이 일절 불가**. 그래서 모델을 Hugging Face 같은 외부에서 download 받는 방식의 TEI 는 그대로는 못 씀 → 별도 PC 에서 모델 파일 다운받아 USB·내부 망으로 옮겨야 함. 반면 PAIS 는 컨테이너 이미지 안에 모델 6개가 사전 번들 되어 있어 인터넷 없이 바로 동작. **운영·컴플라이언스 관점에서 PAIS 의 가장 큰 차별점 중 하나.**
+
+- **RAG (Retrieval-Augmented Generation, 검색 증강 생성)**: LLM 의 한계(학습 시점 이후 정보 모름, 사내 데이터 모름, hallucination)를 보완하는 패턴. 순서: (1) 사용자 질문을 임베딩으로 변환, (2) 벡터 DB 에서 의미 가까운 문서 N 개 검색, (3) 그 문서들을 컨텍스트로 LLM 프롬프트에 넣음, (4) LLM 이 그 자료 기반으로 답변. **임베딩은 (1)·(2)의 핵심 부품** — 그래서 본 리포트 같은 임베딩 벤치가 의미를 가진다. "ChatGPT 가 우리 회사 매뉴얼 보고 답해주게 하기" 같은 응용의 표준 아키텍처.
+
+- **EULA (End User License Agreement, 최종사용자 사용권 계약)**: 소프트웨어·이미지 사용 전에 사용자가 동의해야 하는 라이선스 약관. Oracle Container Registry 의 PAIS 이미지는 *podman login 인증과 별개로* 웹 콘솔에서 EULA 를 한 번 클릭 동의해야만 pull 가능. "access denied" 에러의 가장 흔한 원인이 이 단계 누락. §11.4 Phase 0-2 의 핵심 함정.
+
+- **컴플라이언스 (compliance, 규제 준수)**: 산업·국가별 데이터·보안 규제 (GDPR, 개인정보보호법, 망분리, HIPAA, 금융보안 등) 를 만족하면서 시스템을 운영하는 것. "기능적으로 되는가" 와 별개로 "**법적으로 허용되는가**" 의 문제. air-gap·on-prem·EULA 같은 항목이 컴플라이언스 결정에서 자주 등장. 임베딩 워크로드에선 *데이터가 어디로 흘러가는가* 가 핵심 — OpenAI API 외부 호출이 금지된 환경에선 자체 호스팅(TEI/PAIS) 필수.
+
+- **traffic spike (트래픽 급증)**: 평소 RPS 의 수배~수십배 트래픽이 짧은 시간에 몰리는 현상. 예: 뉴스레터 발송 직후, 이벤트 시작 시각, 또는 batch job 동시 실행. cold start 가 느린 GPU 서버는 spike 발생 후 새 인스턴스를 띄워도 모델 로드에 1분 걸려서 그 사이 요청이 다 실패할 수 있음. 그래서 보통 "**미리 띄워두기**" + 약간의 over-provisioning 으로 대응.
+
+- **무중단 전환 (seamless migration)**: 서비스를 멈추지 않고 백엔드를 갈아끼우는 것. PAIS 가 OpenAI API 호환이라 의미가 큰 이유 = 같은 클라이언트 코드로 **자체 호스팅 PAIS ↔ OCI GenAI 관리형 서비스 ↔ OpenAI 공식 API** 사이를 endpoint URL 만 바꿔서 옮길 수 있음. TEI 는 고유 API 라 그 경로가 막힘.
+
+- **SPOF (Single Point Of Failure, 단일 장애점)**: 그 컴포넌트 하나가 죽으면 시스템 전체가 멈추는 지점. 시나리오 G 의 GPU A10 1대 구성이 SPOF — 다중화 하려면 GPU 2대 이상 + LB 필요. CPU 5대 클러스터(시나리오 F)는 1대 죽어도 80% 처리율 유지.
+
+- **idle 비용 (idle cost)**: 트래픽이 없어도 인스턴스를 띄워두기만 해도 발생하는 시간당 과금. GPU A10 = $2/h 이므로 트래픽 없는 새벽에도 켜두면 하루 $48 소진. 절약하려면 traffic spike 대응 능력을 포기하고 stop/start 사이클을 도입해야 함.
 
 ---
 
