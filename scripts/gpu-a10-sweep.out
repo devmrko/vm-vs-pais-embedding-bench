@@ -1,0 +1,112 @@
+===== batch=1 concurrency=1 rows=1000 =====
+=== DONE: 1000 rows in 7609 ms = 131.4 rps (7.61 ms/row) ===
+  embed (HTTP→TEI)       n=1000  min=   4  p50=    4  p90=    5  p95=    7  p99=    8  max=  313  mean=   4.8 ms  (per-batch, batch=1)
+  db    (UPDATE)         n=1000  min=   1  p50=    2  p90=    2  p95=    5  p99=    7  max=   14  mean=   1.8 ms  (per-batch, batch=1)
+  total (per batch)      n=1000  min=   5  p50=    6  p90=    8  p95=   12  p99=   15  max=  322  mean=   7.1 ms  (per-batch, batch=1)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=1 concurrency=5 rows=1000 =====
+=== DONE: 1000 rows in 2851 ms = 350.8 rps (2.85 ms/row) ===
+  embed (HTTP→TEI)       n=1000  min=   4  p50=    9  p90=   11  p95=   12  p99=   13  max=  349  mean=  11.0 ms  (per-batch, batch=1)
+  db    (UPDATE)         n=1000  min=   1  p50=    2  p90=    3  p95=    4  p99=    6  max=   14  mean=   2.2 ms  (per-batch, batch=1)
+  total (per batch)      n=1000  min=   6  p50=   12  p90=   14  p95=   15  p99=   17  max=  364  mean=  13.7 ms  (per-batch, batch=1)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=1 concurrency=20 rows=1000 =====
+=== DONE: 1000 rows in 1846 ms = 541.7 rps (1.85 ms/row) ===
+  embed (HTTP→TEI)       n=1000  min=   6  p50=   21  p90=   24  p95=   25  p99=  455  max=  457  mean=  28.6 ms  (per-batch, batch=1)
+  db    (UPDATE)         n=1000  min=   2  p50=    6  p90=   10  p95=   14  p99=   44  max=   52  mean=   7.0 ms  (per-batch, batch=1)
+  total (per batch)      n=1000  min=  10  p50=   27  p90=   32  p95=   39  p99=  500  max=  509  mean=  36.1 ms  (per-batch, batch=1)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=1 concurrency=50 rows=1000 =====
+=== DONE: 1000 rows in 1622 ms = 616.5 rps (1.62 ms/row) ===
+  embed (HTTP→TEI)       n=1000  min=   5  p50=   45  p90=   51  p95=  233  p99=  491  max=  495  mean=  57.9 ms  (per-batch, batch=1)
+  db    (UPDATE)         n=1000  min=   4  p50=    9  p90=   21  p95=   43  p99=   81  max=  111  mean=  13.2 ms  (per-batch, batch=1)
+  total (per batch)      n=1000  min=  17  p50=   55  p90=   61  p95=  266  p99=  514  max=  528  mean=  71.6 ms  (per-batch, batch=1)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=8 concurrency=1 rows=1000 =====
+=== DONE: 1000 rows in 3027 ms = 330.4 rps (3.03 ms/row) ===
+  embed (HTTP→TEI)       n= 125  min=  12  p50=   15  p90=   17  p95=   18  p99=   22  max=  328  mean=  18.0 ms  (per-batch, batch=8)
+  db    (UPDATE)         n= 125  min=   4  p50=    5  p90=    5  p95=    6  p99=    9  max=   16  mean=   5.1 ms  (per-batch, batch=8)
+  total (per batch)      n= 125  min=  18  p50=   21  p90=   23  p95=   24  p99=   28  max=  345  mean=  23.6 ms  (per-batch, batch=8)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=8 concurrency=5 rows=1000 =====
+=== DONE: 1000 rows in 1744 ms = 573.4 rps (1.74 ms/row) ===
+  embed (HTTP→TEI)       n= 125  min=  20  p50=   42  p90=   46  p95=   47  p99=  395  max=  395  mean=  55.2 ms  (per-batch, batch=8)
+  db    (UPDATE)         n= 125  min=   5  p50=    8  p90=   12  p95=   15  p99=  117  max=  117  mean=  12.7 ms  (per-batch, batch=8)
+  total (per batch)      n= 125  min=  26  p50=   50  p90=   58  p95=   60  p99=  512  max=  512  mean=  68.3 ms  (per-batch, batch=8)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=8 concurrency=20 rows=1000 =====
+=== DONE: 1000 rows in 1743 ms = 573.7 rps (1.74 ms/row) ===
+  embed (HTTP→TEI)       n= 125  min=  35  p50=  165  p90=  678  p95=  686  p99=  687  max=  689  mean= 234.6 ms  (per-batch, batch=8)
+  db    (UPDATE)         n= 125  min=   6  p50=   17  p90=  104  p95=  116  p99=  132  max=  134  mean=  31.9 ms  (per-batch, batch=8)
+  total (per batch)      n= 125  min=  49  p50=  179  p90=  780  p95=  803  p99=  817  max=  822  mean= 266.9 ms  (per-batch, batch=8)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=8 concurrency=50 rows=1000 =====
+=== DONE: 1000 rows in 1482 ms = 674.8 rps (1.48 ms/row) ===
+  embed (HTTP→TEI)       n= 125  min=  57  p50=  426  p90=  707  p95=  708  p99=  709  max=  709  mean= 411.8 ms  (per-batch, batch=8)
+  db    (UPDATE)         n= 125  min=  10  p50=   49  p90=  108  p95=  126  p99=  159  max=  220  mean=  60.9 ms  (per-batch, batch=8)
+  total (per batch)      n= 125  min= 111  p50=  463  p90=  813  p95=  834  p99=  867  max=  928  mean= 473.3 ms  (per-batch, batch=8)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=32 concurrency=1 rows=1000 =====
+=== DONE: 1000 rows in 2204 ms = 453.7 rps (2.20 ms/row) ===
+  embed (HTTP→TEI)       n=  32  min=  18  p50=   44  p90=   49  p95=   61  p99=  347  max=  347  mean=  52.8 ms  (per-batch, batch=32)
+  db    (UPDATE)         n=  32  min=   5  p50=   14  p90=   19  p95=   20  p99=   35  max=   35  mean=  14.9 ms  (per-batch, batch=32)
+  total (per batch)      n=  32  min=  23  p50=   59  p90=   68  p95=   81  p99=  383  max=  383  mean=  68.2 ms  (per-batch, batch=32)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=32 concurrency=5 rows=1000 =====
+=== DONE: 1000 rows in 1627 ms = 614.6 rps (1.63 ms/row) ===
+  embed (HTTP→TEI)       n=  32  min=  39  p50=  157  p90=  633  p95=  634  p99=  634  max=  634  mean= 216.8 ms  (per-batch, batch=32)
+  db    (UPDATE)         n=  32  min=   6  p50=   22  p90=   86  p95=   92  p99=   93  max=   93  mean=  28.6 ms  (per-batch, batch=32)
+  total (per batch)      n=  32  min=  53  p50=  175  p90=  721  p95=  727  p99=  728  max=  728  mean= 245.8 ms  (per-batch, batch=32)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=32 concurrency=20 rows=1000 =====
+=== DONE: 1000 rows in 1850 ms = 540.5 rps (1.85 ms/row) ===
+  embed (HTTP→TEI)       n=  32  min= 231  p50= 1208  p90= 1210  p95= 1211  p99= 1212  max= 1212  mean= 861.3 ms  (per-batch, batch=32)
+  db    (UPDATE)         n=  32  min=   6  p50=  235  p90=  318  p95=  319  p99=  321  max=  321  mean= 184.3 ms  (per-batch, batch=32)
+  total (per batch)      n=  32  min= 280  p50= 1444  p90= 1528  p95= 1531  p99= 1532  max= 1532  mean=1046.3 ms  (per-batch, batch=32)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=32 concurrency=50 rows=1000 =====
+=== DONE: 1000 rows in 1510 ms = 662.3 rps (1.51 ms/row) ===
+  embed (HTTP→TEI)       n=  32  min= 921  p50= 1015  p90= 1222  p95= 1224  p99= 1224  max= 1224  mean=1072.8 ms  (per-batch, batch=32)
+  db    (UPDATE)         n=  32  min=  15  p50=   68  p90=  165  p95=  192  p99=  196  max=  196  mean=  90.9 ms  (per-batch, batch=32)
+  total (per batch)      n=  32  min= 937  p50= 1159  p90= 1256  p95= 1259  p99= 1260  max= 1260  mean=1164.5 ms  (per-batch, batch=32)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=128 concurrency=1 rows=1000 =====
+=== DONE: 1000 rows in 2003 ms = 499.3 rps (2.00 ms/row) ===
+  embed (HTTP→TEI)       n=   8  min= 126  p50=  162  p90=  487  p95=  487  p99=  487  max=  487  mean= 199.0 ms  (per-batch, batch=128)
+  db    (UPDATE)         n=   8  min=  38  p50=   47  p90=   71  p95=   71  p99=   71  max=   71  mean=  49.9 ms  (per-batch, batch=128)
+  total (per batch)      n=   8  min= 164  p50=  210  p90=  559  p95=  559  p99=  559  max=  559  mean= 249.4 ms  (per-batch, batch=128)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=128 concurrency=5 rows=1000 =====
+=== DONE: 1000 rows in 1682 ms = 594.5 rps (1.68 ms/row) ===
+  embed (HTTP→TEI)       n=   8  min= 294  p50=  973  p90= 1038  p95= 1038  p99= 1038  max= 1038  mean= 747.8 ms  (per-batch, batch=128)
+  db    (UPDATE)         n=   8  min=  38  p50=  215  p90=  280  p95=  280  p99=  280  max=  280  mean= 172.4 ms  (per-batch, batch=128)
+  total (per batch)      n=   8  min= 351  p50= 1241  p90= 1255  p95= 1255  p99= 1255  max= 1255  mean= 921.6 ms  (per-batch, batch=128)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=128 concurrency=20 rows=1000 =====
+=== DONE: 1000 rows in 1521 ms = 657.5 rps (1.52 ms/row) ===
+  embed (HTTP→TEI)       n=   8  min=1033  p50= 1373  p90= 1460  p95= 1460  p99= 1460  max= 1460  mean=1294.9 ms  (per-batch, batch=128)
+  db    (UPDATE)         n=   8  min=  44  p50=   79  p90=   81  p95=   81  p99=   81  max=   81  mean=  67.6 ms  (per-batch, batch=128)
+  total (per batch)      n=   8  min=1109  p50= 1455  p90= 1517  p95= 1517  p99= 1517  max= 1517  mean=1364.4 ms  (per-batch, batch=128)
+verify: 1000 rows have emb_e5 populated
+
+===== batch=128 concurrency=50 rows=1000 =====
+=== DONE: 1000 rows in 1506 ms = 664.0 rps (1.51 ms/row) ===
+  embed (HTTP→TEI)       n=   8  min=1022  p50= 1284  p90= 1418  p95= 1418  p99= 1418  max= 1418  mean=1227.3 ms  (per-batch, batch=128)
+  db    (UPDATE)         n=   8  min=  51  p50=   82  p90=  110  p95=  110  p99=  110  max=  110  mean=  80.6 ms  (per-batch, batch=128)
+  total (per batch)      n=   8  min=1134  p50= 1336  p90= 1502  p95= 1502  p99= 1502  max= 1502  mean=1309.8 ms  (per-batch, batch=128)
+verify: 1000 rows have emb_e5 populated
+

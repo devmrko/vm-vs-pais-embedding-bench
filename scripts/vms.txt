@@ -1,0 +1,36 @@
+# Snapshot of the 5×5 OCPU scale-out topology used in the bench (scrubbed).
+# Real OCIDs and IP addresses removed. Re-fill placeholders when reproducing
+# in your own OCI tenancy.
+
+REGION=ap-seoul-1
+COMPARTMENT=<YOUR_COMPARTMENT_OCID>
+SUBNET=<YOUR_PRIVATE_SUBNET_OCID>
+
+# CPU 5×5 OCPU shape information
+SHAPE=VM.Standard.E5.Flex
+OCPU_PER_VM=5
+MEM_GB_PER_VM=20
+IMAGE_OS=Oracle Linux 8
+USER=opc
+
+# Instance name -> private/public IP (placeholders)
+embed-tei-1 10.x.x.x / <public-ip>
+embed-tei-2 10.x.x.x / <public-ip>
+embed-tei-3 10.x.x.x / <public-ip>
+embed-tei-4 10.x.x.x / <public-ip>
+embed-tei-5 10.x.x.x / <public-ip>
+
+# Origin VM (BenchApp client + nginx LB)
+embed-bench-e5 10.x.x.x / <public-ip>
+
+# GPU instance used in Scenario G (single A10)
+embed-tei-a10 10.x.x.x / <public-ip>
+GPU_IMAGE=<OL8_GPU_IMAGE_OCID>          # OL 8.10 GPU image
+GPU_SHAPE=VM.GPU.A10.1                  # 15 OCPU + 240 GB + 1x A10 24GB, ~$2/h
+
+# DB used by BenchApp (separate Oracle DB 26ai system)
+DB_HOST=10.x.x.x                        # private IP of DB VM
+DB_PORT=1521
+DB_SERVICE=<YOUR_PDB_SERVICE_NAME>
+
+# Security list rule required: <subnet CIDR> -> DB 1521 for BenchApp -> DB.

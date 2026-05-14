@@ -1,0 +1,37 @@
+# Env files (NEVER commit these — DB creds, OCIDs, IPs)
+.env
+*.env
+.embed-vm.env
+.pais-vm.env
+.pais-auth.env
+
+# Gradle / Java
+benchapp/.gradle/
+benchapp/build/
+benchapp/gradle/
+benchapp/gradlew
+benchapp/gradlew.bat
+*.class
+*.jar
+!benchapp/gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OCI CLI artifacts
+oci_cli_rc
+.oci/
+*.pem
+
+# Local sweeps / experimental logs (commit selectively)
+*.local.out
