@@ -11,7 +11,9 @@ OCI 위에서 두 가지 임베딩 서빙 방식을 같은 워크로드로 비�
 
 ```
 docs/
-  EMBED_BENCH_REPORT_KO.md   # 시나리오 A~G + PAIS 비교 (한글 본문)
+  README.md                  # 한글 본문 진입점 (5분 요약 + 챕터 인덱스)
+  01-background.md ... 10-pais.md, glossary.md, vm-lifecycle.md
+  _archive/EMBED_BENCH_REPORT_KO.md  # 원본 통합본 (검색·인쇄용)
 benchapp/                    # Spring Boot CLI bench client (TEI/PAIS 양쪽 호출 가능)
 scripts/
   bootstrap-cpu.sh           # E5.Flex CPU 노드용 TEI podman 부트스트랩
@@ -26,20 +28,23 @@ scripts/
 
 ## 본문은 어디?
 
-벤치 의도, 측정 방법, 시나리오 A~G 결과, 그리고 §11 의 PAIS 도입/비교/제품 갭 분석 모두 한 파일에 들어있습니다:
+문서는 챕터 단위로 분할되어 있고 진입점은 다음 README 입니다:
 
-➡ [`docs/EMBED_BENCH_REPORT_KO.md`](docs/EMBED_BENCH_REPORT_KO.md)
+➡ [`docs/README.md`](docs/README.md) — 5분 요약 + 챕터 인덱스 + "어떤 질문으로 왔나" 분기표
 
-핵심 인덱스:
+핵심 챕터:
 
-- **§4** — 시나리오 A (단일 VM 1 replica) ~ G (GPU A10)
-- **§6** — 왜 5 OCPU 가 sweet spot 인가 (DRAM bandwidth bound, ONNX sync overhead)
-- **§7** — PL/SQL 에서 임베딩 호출 (`UTL_HTTP` + `TO_VECTOR`)
-- **§11** — Oracle PAIS Container 소개, TEI 와의 같은 점/다른 점, 설치 runbook (9 step), GPU 제품 갭
+- [§4 시나리오 A~G](docs/04-scenarios.md) — 단일 VM 1 replica ~ GPU A10
+- [§6 메커니즘](docs/06-mechanism.md) — 왜 5 OCPU 가 sweet spot 인가 (DRAM bandwidth bound, ONNX sync overhead)
+- [§7 실전 아키텍처](docs/07-architecture.md) — PL/SQL 에서 임베딩 호출 (`UTL_HTTP` + `TO_VECTOR`)
+- [§11 PAIS](docs/10-pais.md) — Oracle PAIS Container 소개, TEI 와의 같은 점/다른 점, 설치 runbook (9 step), GPU 제품 갭
+- [부록 A 용어 사전](docs/glossary.md) — air-gap, RAG, EULA 등 운영·보안 용어 포함
+
+원본 통합본 (단일 파일, 검색·인쇄용): [`docs/_archive/EMBED_BENCH_REPORT_KO.md`](docs/_archive/EMBED_BENCH_REPORT_KO.md)
 
 ## 자기 환경에서 돌리려면
 
-1. **Oracle DB 26ai PDB 1개** 가 같은 VCN 의 사설 subnet 에 있어야 함. 스키마/시퀀스/테이블은 §7.1 참고.
+1. **Oracle DB 26ai PDB 1개** 가 같은 VCN 의 사설 subnet 에 있어야 함. 스키마/시퀀스/테이블은 [§7](docs/07-architecture.md) 참고.
 2. **Oracle Container Registry 라이선스 accept** — `container-registry.oracle.com/database/private-ai` 페이지에서 클릭 후 `podman login` ([memory 참고](https://github.com/devmrko/vm-vs-pais-embedding-bench#)).
 3. `scripts/vms.txt` 의 placeholder 를 본인 환경 값으로 채움.
 4. `scripts/recreate.sh cpu` 또는 `gpu` 로 노드 launch.
@@ -56,8 +61,8 @@ scripts/
 
 ## 사전에 알아둘 것
 
-- 본 결과는 **AP-Seoul** 리전, **E5.Flex** / **A10** shape 기준. 다른 CPU 세대(E4, X9 등)로 옮기면 sweet spot 이 바뀝니다 — §6.4 의 결정 규칙 참고.
-- PAIS 의 GPU 빌드는 2026-05-14 기준 **존재하지 않음** (Oracle 제품 갭). `gpu-index-26.1.0.0.0` 태그는 vector index service 용이지 임베딩 서비스가 아님. §11.3 row G 참고.
+- 본 결과는 **AP-Seoul** 리전, **E5.Flex** / **A10** shape 기준. 다른 CPU 세대(E4, X9 등)로 옮기면 sweet spot 이 바뀝니다 — [§6.4](docs/06-mechanism.md) 의 결정 규칙 참고.
+- PAIS 의 GPU 빌드는 2026-05-14 기준 **존재하지 않음** (Oracle 제품 갭). `gpu-index-26.1.0.0.0` 태그는 vector index service 용이지 임베딩 서비스가 아님. [§11.3 row G](docs/10-pais.md) 참고.
 - BenchApp 은 `ORACLE_URL` / `ORACLE_USER` / `ORACLE_PWD` 환경변수 없이는 시작하지 않습니다. 자격증명 하드코딩을 막기 위한 의도된 동작입니다.
 
 ## 라이선스
